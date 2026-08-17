@@ -7,7 +7,7 @@ import time
 from dataclasses import asdict, dataclass
 from random import choice
 
-from js import document, localStorage, setInterval
+from js import document, localStorage, setInterval, setTimeout
 from pyodide.ffi import create_proxy
 
 
@@ -74,15 +74,15 @@ MOOD_MESSAGES = {
 }
 
 REACTIONS = {
-    "play": ("Zoomies achieved!", "🧶", {"fullness": -5, "happiness": 20, "energy": -10}),
-    "rest": ("A very strategic catnap.", "💤", {"fullness": -3, "happiness": 2, "energy": 26}),
-    "pet": ("Purrrrr…", "💜", {"fullness": 0, "happiness": 12, "energy": 1}),
+    "play": ("Mica pounces after the toy.", "play", {"fullness": -5, "happiness": 20, "energy": -10}),
+    "rest": ("The room grows quiet. Mica curls up.", "sleep", {"fullness": -3, "happiness": 2, "energy": 26}),
+    "pet": ("Mica leans into your hand and purrs.", "wave", {"fullness": 0, "happiness": 12, "energy": 1}),
 }
 
 FOODS = {
-    "fish": ("Mrrp! Fish is Mica's favourite.", "🐟", {"fullness": 22, "happiness": 3, "energy": 1}),
-    "chicken": ("A proper little feast!", "🍗", {"fullness": 16, "happiness": 3, "energy": 4}),
-    "milk": ("A cosy milk break.", "🥛", {"fullness": 9, "happiness": 8, "energy": 2}),
+    "fish": ("Mica trots to the bowl. Fish is the favourite.", "fish", {"fullness": 22, "happiness": 3, "energy": 1}),
+    "chicken": ("Mica settles in for a proper meal.", "chicken", {"fullness": 16, "happiness": 3, "energy": 4}),
+    "milk": ("Mica laps at the milk, then looks content.", "milk", {"fullness": 9, "happiness": 8, "energy": 2}),
 }
 
 
@@ -107,16 +107,27 @@ def render(message: str | None = None, reaction: str = "") -> None:
 
     mood = pet.mood
     element("#scene").dataset.mood = mood
+    element("#scene").dataset.time = "night" if time.localtime().tm_hour < 7 or time.localtime().tm_hour >= 19 else "day"
     element("#pet-status").textContent = message or MOOD_MESSAGES[mood]
     element("#reaction").textContent = reaction
+    element("#fullness-word").textContent = "fed" if pet.fullness >= 65 else ("peckish" if pet.fullness >= 30 else "hungry")
+    element("#happiness-word").textContent = "happy" if pet.happiness >= 65 else ("quiet" if pet.happiness >= 30 else "lonely")
+    element("#energy-word").textContent = "awake" if pet.energy >= 65 else ("resting" if pet.energy >= 30 else "sleepy")
+    state = {"sleepy": "state-sleeping", "hungry": "state-curious", "lonely": "state-curious", "delighted": "state-happy", "content": "state-idle"}[mood]
+    element("#mica").className = f"mica-sprite {state}"
 
 
-def apply_changes(message: str, reaction: str, changes: dict[str, int]) -> None:
+def apply_changes(message: str, activity: str, changes: dict[str, int]) -> None:
     for stat, amount in changes.items():
         setattr(pet, stat, getattr(pet, stat) + amount)
     pet.clamp()
     save()
-    render(message, reaction)
+    render(message)
+    element("#scene").dataset.activity = activity
+    activity_state = {"play": "state-happy", "sleep": "state-sleeping", "wave": "state-waving", "eating": "state-walking-one"}.get(activity)
+    if activity_state:
+        element("#mica").className = f"mica-sprite {activity_state}"
+    setTimeout(_finish_proxy, 1700)
 
 
 def handle_click(event) -> None:
@@ -134,9 +145,25 @@ def handle_click(event) -> None:
 
 def handle_food(event) -> None:
     food = str(event.currentTarget.dataset.food)
-    apply_changes(*FOODS[food])
+    message, _, changes = FOODS[food]
+    bowl = element("#food-bowl")
+    bowl.hidden = False
+    bowl.dataset.food = food
+    element("#mica").className = "mica-sprite state-walking-one"
+    apply_changes(message, "eating", changes)
     element("#food-tray").hidden = True
     element('[data-action="feed"]').setAttribute("aria-expanded", "false")
+
+
+def close_tray(event=None) -> None:
+    element("#food-tray").hidden = True
+    element('[data-action="feed"]').setAttribute("aria-expanded", "false")
+
+
+def finish_activity() -> None:
+    element("#scene").removeAttribute("data-activity")
+    element("#food-bowl").hidden = True
+    render(element("#pet-status").textContent)
 
 
 def tick() -> None:
@@ -151,6 +178,8 @@ def tick() -> None:
 
 
 _proxies = []
+_finish_proxy = create_proxy(finish_activity)
+_proxies.append(_finish_proxy)
 for button in document.querySelectorAll("[data-action]"):
     proxy = create_proxy(handle_click)
     _proxies.append(proxy)
@@ -162,6 +191,10 @@ for button in document.querySelectorAll("[data-food]"):
     _proxies.append(proxy)
     button.addEventListener("click", proxy)
     button.disabled = False
+
+_close_proxy = create_proxy(close_tray)
+_proxies.append(_close_proxy)
+element("[data-close-tray]").addEventListener("click", _close_proxy)
 
 _tick_proxy = create_proxy(tick)
 _proxies.append(_tick_proxy)

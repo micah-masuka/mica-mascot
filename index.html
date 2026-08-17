@@ -15,57 +15,74 @@
 <body>
   <main class="shell">
     <header class="intro">
-      <p class="eyebrow">Micah's Python digital pet</p>
-      <h1>Meet Mica</h1>
-      <p>A curious grey cat who enjoys snacks, playtime, and well-designed interfaces.</p>
+      <div>
+        <p class="eyebrow">Micah's Python digital pet</p>
+        <h1>Mica’s room</h1>
+      </div>
+      <p>Drop in, see how Mica is doing, and spend a little time together.</p>
     </header>
 
-    <section class="pet-card" aria-labelledby="pet-status">
-      <div class="screen">
-        <div class="scene" id="scene" data-mood="loading">
-          <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
-          <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
-          <img id="mica" src="assets/mica-full.png" alt="Mica, a charcoal-grey cat with purple eyes and a teal accent" width="1254" height="1254">
-          <span id="reaction" class="reaction" aria-live="polite"></span>
-        </div>
-        <p id="pet-status" class="message" aria-live="polite">Waking Python up…</p>
+    <section class="pet-home" aria-labelledby="pet-status">
+      <div class="room" id="scene" data-mood="loading" data-time="day">
+        <div class="window" aria-hidden="true"><span></span></div>
+        <div class="wall-art" aria-hidden="true">M</div>
+        <div class="plant" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rug" aria-hidden="true"></div>
+        <button class="mica-character" type="button" data-action="pet" aria-label="Pet Mica" disabled>
+          <span class="mica-sprite state-idle" id="mica" aria-hidden="true"></span>
+        </button>
+        <div class="food-bowl" id="food-bowl" hidden aria-hidden="true"><span></span></div>
+        <div class="thought" id="reaction" aria-live="polite"></div>
+        <p id="pet-status" class="message" aria-live="polite">Mica is waking up…</p>
       </div>
 
-      <div class="stats" aria-label="Mica's needs">
-        <label>Fullness <span id="hunger-value">—</span><progress id="hunger" max="100" value="0"></progress></label>
-        <label>Happiness <span id="happy-value">—</span><progress id="happy" max="100" value="0"></progress></label>
-        <label>Energy <span id="energy-value">—</span><progress id="energy" max="100" value="0"></progress></label>
+      <div class="need-signals" aria-label="How Mica is feeling">
+        <span><i class="signal fullness" aria-hidden="true"></i><strong id="fullness-word">Checking…</strong><small>appetite</small></span>
+        <span><i class="signal happiness" aria-hidden="true"></i><strong id="happiness-word">Checking…</strong><small>mood</small></span>
+        <span><i class="signal energy" aria-hidden="true"></i><strong id="energy-word">Checking…</strong><small>energy</small></span>
       </div>
 
-      <div class="actions" aria-label="Care actions">
-        <button type="button" data-action="feed" aria-expanded="false" aria-controls="food-tray" disabled><span aria-hidden="true">🍽️</span> Feed</button>
-        <button type="button" data-action="play" disabled><span aria-hidden="true">🧶</span> Play</button>
-        <button type="button" data-action="rest" disabled><span aria-hidden="true">🌙</span> Rest</button>
-        <button type="button" data-action="pet" disabled><span aria-hidden="true">💜</span> Pet</button>
+      <div class="care-dock" aria-label="Spend time with Mica">
+        <button type="button" data-action="feed" aria-expanded="false" aria-controls="food-tray" disabled>Open pantry</button>
+        <button type="button" data-action="play" disabled>Bring out toy</button>
+        <button type="button" data-action="rest" disabled>Dim the room</button>
+        <button type="button" data-action="pet" disabled>Pet Mica</button>
       </div>
       <section class="food-tray" id="food-tray" aria-labelledby="food-tray-heading" hidden>
-        <div>
-          <p class="tray-eyebrow">Snack time</p>
-          <h2 id="food-tray-heading">Choose a snack</h2>
+        <div class="tray-heading">
+          <div>
+            <p class="tray-eyebrow">Pantry</p>
+            <h2 id="food-tray-heading">Put something in Mica’s bowl</h2>
+          </div>
+          <button class="tray-close" type="button" data-close-tray aria-label="Close pantry">×</button>
         </div>
         <div class="food-options">
           <button type="button" data-food="fish" disabled>
-            <span aria-hidden="true">🐟</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M29 13c-8 0-14 5-18 11 4 6 10 11 18 11 5 0 9-2 12-5l5 5V13l-5 5c-3-3-7-5-12-5Zm-5 8a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
             <strong>Fish</strong>
-            <small>Fullness +22</small>
+            <small>Mica’s favourite</small>
           </button>
           <button type="button" data-food="chicken" disabled>
-            <span aria-hidden="true">🍗</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M32 8c8 4 8 14 2 20-5 5-12 6-17 2l-5 5 3 3-3 3-6-6 3-3 3 3 5-5c-4-5-3-12 2-17 4-4 9-6 13-5Z"/></svg>
             <strong>Chicken</strong>
-            <small>Fullness +16 · Energy +4</small>
+            <small>A proper meal</small>
           </button>
           <button type="button" data-food="milk" disabled>
-            <span aria-hidden="true">🥛</span>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18l-2 7 4 7v20H13V21l4-7-2-7Zm4 4 2 5-4 7v14h14V23l-4-7 2-5H19Z"/></svg>
             <strong>Milk</strong>
-            <small>Fullness +9 · Happiness +8</small>
+            <small>A cosy treat</small>
           </button>
         </div>
       </section>
+
+      <details class="care-notes">
+        <summary>Care details</summary>
+        <div class="stats" aria-label="Mica's exact needs">
+          <label>Fullness <span id="hunger-value">—</span><progress id="hunger" max="100" value="0"></progress></label>
+          <label>Happiness <span id="happy-value">—</span><progress id="happy" max="100" value="0"></progress></label>
+          <label>Energy <span id="energy-value">—</span><progress id="energy" max="100" value="0"></progress></label>
+        </div>
+      </details>
     </section>
 
     <footer>
