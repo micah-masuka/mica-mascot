@@ -24,6 +24,12 @@ Run `python3 scripts/build_icons.py` after replacing `mica-icon.png` to rebuild 
 - `index.html`, `style.css`, and `app.js` provide the interface and load the Python runtime.
 - Progress is saved in the browser, so Mica remembers how you cared for her.
 
+## Design process
+
+The feeding interaction was explored through three low-fidelity concepts before implementation: a tap-to-open food tray, drag-to-feed inventory, and a compact quick-feed menu.
+
+![Three feeding-interface sketches for Mica](design/feeding-interface-sketches.png)
+
 To test locally, run `python3 -m http.server 8080`, then open `http://localhost:8080`. Opening `index.html` directly will not work because browsers block loading the Python file from `file://` pages.
 
 ## Use

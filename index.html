@@ -38,16 +38,40 @@
       </div>
 
       <div class="actions" aria-label="Care actions">
-        <button type="button" data-action="feed" disabled><span aria-hidden="true">🐟</span> Feed</button>
+        <button type="button" data-action="feed" aria-expanded="false" aria-controls="food-tray" disabled><span aria-hidden="true">🍽️</span> Feed</button>
         <button type="button" data-action="play" disabled><span aria-hidden="true">🧶</span> Play</button>
         <button type="button" data-action="rest" disabled><span aria-hidden="true">🌙</span> Rest</button>
         <button type="button" data-action="pet" disabled><span aria-hidden="true">💜</span> Pet</button>
       </div>
+      <section class="food-tray" id="food-tray" aria-labelledby="food-tray-heading" hidden>
+        <div>
+          <p class="tray-eyebrow">Snack time</p>
+          <h2 id="food-tray-heading">Choose a snack</h2>
+        </div>
+        <div class="food-options">
+          <button type="button" data-food="fish" disabled>
+            <span aria-hidden="true">🐟</span>
+            <strong>Fish</strong>
+            <small>Fullness +22</small>
+          </button>
+          <button type="button" data-food="chicken" disabled>
+            <span aria-hidden="true">🍗</span>
+            <strong>Chicken</strong>
+            <small>Fullness +16 · Energy +4</small>
+          </button>
+          <button type="button" data-food="milk" disabled>
+            <span aria-hidden="true">🥛</span>
+            <strong>Milk</strong>
+            <small>Fullness +9 · Happiness +8</small>
+          </button>
+        </div>
+      </section>
     </section>
 
     <footer>
       <p>The pet logic, moods, time decay, and saved state are written in <a href="main.py">Python</a> and run in your browser with Pyodide.</p>
       <p><a href="https://github.com/micah-masuka/mica-mascot">View the source on GitHub</a> · <a href="https://micah.digitale-tech.com/">Micah's portfolio</a></p>
+      <p><a href="design/feeding-interface-sketches.png">View the feeding-interface sketches</a></p>
     </footer>
   </main>
 </body>

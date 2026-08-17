@@ -74,10 +74,15 @@ MOOD_MESSAGES = {
 }
 
 REACTIONS = {
-    "feed": ("Mrrp! Delicious.", "🐟", {"fullness": 22, "happiness": 3, "energy": 1}),
     "play": ("Zoomies achieved!", "🧶", {"fullness": -5, "happiness": 20, "energy": -10}),
     "rest": ("A very strategic catnap.", "💤", {"fullness": -3, "happiness": 2, "energy": 26}),
     "pet": ("Purrrrr…", "💜", {"fullness": 0, "happiness": 12, "energy": 1}),
+}
+
+FOODS = {
+    "fish": ("Mrrp! Fish is Mica's favourite.", "🐟", {"fullness": 22, "happiness": 3, "energy": 1}),
+    "chicken": ("A proper little feast!", "🍗", {"fullness": 16, "happiness": 3, "energy": 4}),
+    "milk": ("A cosy milk break.", "🥛", {"fullness": 9, "happiness": 8, "energy": 2}),
 }
 
 
@@ -106,8 +111,7 @@ def render(message: str | None = None, reaction: str = "") -> None:
     element("#reaction").textContent = reaction
 
 
-def care(action: str) -> None:
-    message, reaction, changes = REACTIONS[action]
+def apply_changes(message: str, reaction: str, changes: dict[str, int]) -> None:
     for stat, amount in changes.items():
         setattr(pet, stat, getattr(pet, stat) + amount)
     pet.clamp()
@@ -117,7 +121,22 @@ def care(action: str) -> None:
 
 def handle_click(event) -> None:
     action = str(event.currentTarget.dataset.action)
-    care(action)
+    if action == "feed":
+        tray = element("#food-tray")
+        is_open = bool(tray.hidden)
+        tray.hidden = not is_open
+        event.currentTarget.setAttribute("aria-expanded", str(is_open).lower())
+        if is_open:
+            element("#pet-status").textContent = "What should Mica have?"
+        return
+    apply_changes(*REACTIONS[action])
+
+
+def handle_food(event) -> None:
+    food = str(event.currentTarget.dataset.food)
+    apply_changes(*FOODS[food])
+    element("#food-tray").hidden = True
+    element('[data-action="feed"]').setAttribute("aria-expanded", "false")
 
 
 def tick() -> None:
@@ -134,6 +153,12 @@ def tick() -> None:
 _proxies = []
 for button in document.querySelectorAll("[data-action]"):
     proxy = create_proxy(handle_click)
+    _proxies.append(proxy)
+    button.addEventListener("click", proxy)
+    button.disabled = False
+
+for button in document.querySelectorAll("[data-food]"):
+    proxy = create_proxy(handle_food)
     _proxies.append(proxy)
     button.addEventListener("click", proxy)
     button.disabled = False
