@@ -10,6 +10,7 @@ Mica is the grey-cat mascot for [Micah Masuka's UX portfolio](https://micah.digi
 
 - `assets/mica-full.png` — full mascot illustration with a transparent background
 - `assets/mica-icon.png` — square head icon with a transparent background
+- `assets/mica-sprites.png` — eight-frame companion animation sheet
 - `assets/favicon-32.png` — browser favicon
 - `assets/apple-touch-icon.png` — 180px Apple touch icon
 - `assets/favicon-192.png` and `assets/favicon-512.png` — web-app icons
