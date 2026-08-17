@@ -131,7 +131,11 @@ def apply_changes(message: str, activity: str, changes: dict[str, int]) -> None:
 
 
 def handle_click(event) -> None:
+    global selected_index
     action = str(event.currentTarget.dataset.action)
+    if action in MENU_ACTIONS:
+        selected_index = MENU_ACTIONS.index(action)
+        update_menu()
     if action == "feed":
         tray = element("#food-tray")
         is_open = bool(tray.hidden)
@@ -166,6 +170,33 @@ def finish_activity() -> None:
     render(element("#pet-status").textContent)
 
 
+MENU_ACTIONS = ["feed", "play", "rest", "pet"]
+selected_index = 0
+
+
+def update_menu() -> None:
+    for index, action in enumerate(MENU_ACTIONS):
+        button = element(f'[data-action="{action}"]:not(.mica-character)')
+        selected = index == selected_index
+        button.classList.toggle("is-selected", selected)
+        if selected:
+            button.setAttribute("aria-current", "true")
+        else:
+            button.removeAttribute("aria-current")
+
+
+def handle_device(event) -> None:
+    global selected_index
+    control = str(event.currentTarget.dataset.device)
+    if control == "next":
+        selected_index = (selected_index + 1) % len(MENU_ACTIONS)
+        update_menu()
+    elif control == "select":
+        element(f'[data-action="{MENU_ACTIONS[selected_index]}"]:not(.mica-character)').click()
+    else:
+        close_tray()
+
+
 def tick() -> None:
     pet.fullness -= 1
     if pet.fullness < 35:
@@ -195,6 +226,14 @@ for button in document.querySelectorAll("[data-food]"):
 _close_proxy = create_proxy(close_tray)
 _proxies.append(_close_proxy)
 element("[data-close-tray]").addEventListener("click", _close_proxy)
+
+_device_proxy = create_proxy(handle_device)
+_proxies.append(_device_proxy)
+for button in document.querySelectorAll("[data-device]"):
+    button.addEventListener("click", _device_proxy)
+
+update_menu()
+close_tray()
 
 _tick_proxy = create_proxy(tick)
 _proxies.append(_tick_proxy)

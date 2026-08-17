@@ -42,11 +42,19 @@
         <span><i class="signal energy" aria-hidden="true"></i><strong id="energy-word">Checking…</strong><small>energy</small></span>
       </div>
 
-      <div class="care-dock" aria-label="Spend time with Mica">
-        <button type="button" data-action="feed" aria-expanded="false" aria-controls="food-tray" disabled>Open pantry</button>
-        <button type="button" data-action="play" disabled>Bring out toy</button>
-        <button type="button" data-action="rest" disabled>Dim the room</button>
-        <button type="button" data-action="pet" disabled>Pet Mica</button>
+      <div class="care-dock" aria-label="Care menu">
+        <button type="button" data-action="feed" aria-label="Food" aria-expanded="false" aria-controls="food-tray" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h18c0 5-3 8-9 8s-9-3-9-8Zm3-3 3-5 3 5 3-7 3 7"/></svg><span>Food</span>
+        </button>
+        <button type="button" data-action="play" aria-label="Game" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10l3 4-2 7-5-3h-2l-5 3-2-7 3-4Zm1 4v4m-2-2h4m6-2h.01m2 2h.01"/></svg><span>Game</span>
+        </button>
+        <button type="button" data-action="rest" aria-label="Light and sleep" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a8 8 0 1 0 6 13 7 7 0 0 1-6-13Z"/></svg><span>Sleep</span>
+        </button>
+        <button type="button" data-action="pet" aria-label="Attention" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S4 16 4 9a4 4 0 0 1 7-3 4 4 0 0 1 7 3c0 7-6 12-6 12Z"/></svg><span>Care</span>
+        </button>
       </div>
       <section class="food-tray" id="food-tray" aria-labelledby="food-tray-heading" hidden>
         <div class="tray-heading">
@@ -83,6 +91,11 @@
           <label>Energy <span id="energy-value">—</span><progress id="energy" max="100" value="0"></progress></label>
         </div>
       </details>
+      <div class="device-controls" aria-label="Device controls">
+        <button type="button" data-device="next" aria-label="Move to next icon"><span>A</span></button>
+        <button type="button" data-device="select" aria-label="Select highlighted icon"><span>B</span></button>
+        <button type="button" data-device="back" aria-label="Go back"><span>C</span></button>
+      </div>
     </section>
 
     <footer>
