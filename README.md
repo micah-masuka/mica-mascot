@@ -1,0 +1,19 @@
+# Mica the Cat
+
+Mica is the grey-cat mascot for [Micah Masuka's UX portfolio](https://micah.digitale-tech.com/): curious, approachable, and always looking closely at how things work.
+
+![Mica, a charcoal-grey cartoon cat with purple eyes and a teal accent](assets/mica-full.png)
+
+## Assets
+
+- `assets/mica-full.png` — full mascot illustration with a transparent background
+- `assets/mica-icon.png` — square head icon with a transparent background
+- `assets/favicon-32.png` — browser favicon
+- `assets/apple-touch-icon.png` — 180px Apple touch icon
+- `assets/favicon-192.png` and `assets/favicon-512.png` — web-app icons
+
+Run `python3 scripts/build_icons.py` after replacing `mica-icon.png` to rebuild every icon size. The script requires [Pillow](https://pillow.readthedocs.io/).
+
+## Use
+
+Mica is Micah Masuka's personal brand character. The code in this repository is MIT licensed; the mascot artwork and character are © Micah Masuka and are not licensed for reuse as another person's or company's identity.
