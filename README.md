@@ -1,6 +1,8 @@
-# Mica the Cat
+# Mica — a Python Digital Pet
 
-Mica is the grey-cat mascot for [Micah Masuka's UX portfolio](https://micah.digitale-tech.com/): curious, approachable, and always looking closely at how things work.
+Mica is the grey-cat mascot for [Micah Masuka's UX portfolio](https://micah.digitale-tech.com/) and a small Tamagotchi-style digital pet. Feed, play with, rest, and pet Mica while keeping three needs balanced.
+
+**[Play with Mica online →](https://micah-masuka.github.io/mica-mascot/)**
 
 ![Mica, a charcoal-grey cartoon cat with purple eyes and a teal accent](assets/mica-full.png)
 
@@ -13,6 +15,15 @@ Mica is the grey-cat mascot for [Micah Masuka's UX portfolio](https://micah.digi
 - `assets/favicon-192.png` and `assets/favicon-512.png` — web-app icons
 
 Run `python3 scripts/build_icons.py` after replacing `mica-icon.png` to rebuild every icon size. The script requires [Pillow](https://pillow.readthedocs.io/).
+
+## How the pet works
+
+- `main.py` contains the pet state, moods, actions, time decay, and browser save logic.
+- Pyodide runs that Python directly in the visitor's browser.
+- `index.html`, `style.css`, and `app.js` provide the interface and load the Python runtime.
+- Progress is saved in the browser, so Mica remembers how you cared for her.
+
+To test locally, run `python3 -m http.server 8080`, then open `http://localhost:8080`. Opening `index.html` directly will not work because browsers block loading the Python file from `file://` pages.
 
 ## Use
 

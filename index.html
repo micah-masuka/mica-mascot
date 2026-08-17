@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#352b5f">
+  <title>Mica — Micah's Python Digital Pet</title>
+  <meta name="description" content="Care for Mica, Micah Masuka's Tamagotchi-style digital cat powered by Python in your browser.">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/pyodide/v314.0.2/full/pyodide.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <p class="eyebrow">Micah's Python digital pet</p>
+      <h1>Meet Mica</h1>
+      <p>A curious grey cat who enjoys snacks, playtime, and well-designed interfaces.</p>
+    </header>
+
+    <section class="pet-card" aria-labelledby="pet-status">
+      <div class="screen">
+        <div class="scene" id="scene" data-mood="loading">
+          <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
+          <img id="mica" src="assets/mica-full.png" alt="Mica, a charcoal-grey cat with purple eyes and a teal accent" width="1254" height="1254">
+          <span id="reaction" class="reaction" aria-live="polite"></span>
+        </div>
+        <p id="pet-status" class="message" aria-live="polite">Waking Python up…</p>
+      </div>
+
+      <div class="stats" aria-label="Mica's needs">
+        <label>Fullness <span id="hunger-value">—</span><progress id="hunger" max="100" value="0"></progress></label>
+        <label>Happiness <span id="happy-value">—</span><progress id="happy" max="100" value="0"></progress></label>
+        <label>Energy <span id="energy-value">—</span><progress id="energy" max="100" value="0"></progress></label>
+      </div>
+
+      <div class="actions" aria-label="Care actions">
+        <button type="button" data-action="feed" disabled><span aria-hidden="true">🐟</span> Feed</button>
+        <button type="button" data-action="play" disabled><span aria-hidden="true">🧶</span> Play</button>
+        <button type="button" data-action="rest" disabled><span aria-hidden="true">🌙</span> Rest</button>
+        <button type="button" data-action="pet" disabled><span aria-hidden="true">💜</span> Pet</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>The pet logic, moods, time decay, and saved state are written in <a href="main.py">Python</a> and run in your browser with Pyodide.</p>
+      <p><a href="https://github.com/micah-masuka/mica-mascot">View the source on GitHub</a> · <a href="https://micah.digitale-tech.com/">Micah's portfolio</a></p>
+    </footer>
+  </main>
+</body>
+</html>
