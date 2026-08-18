@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import asdict, dataclass
+from datetime import date
 from random import choice
 
 from js import document, localStorage, setInterval, setTimeout
@@ -20,6 +21,9 @@ class PetState:
     happiness: int = 78
     energy: int = 68
     last_update: float = 0.0
+    visit_streak: int = 0
+    last_visit_day: str = ""
+    care_moments: int = 0
 
     def clamp(self) -> None:
         self.fullness = max(0, min(100, self.fullness))
@@ -56,11 +60,25 @@ def load_state() -> PetState:
             saved = json.loads(str(raw))
             state = PetState(**{key: saved[key] for key in asdict(PetState()) if key in saved})
             state.apply_elapsed_time()
+            record_visit(state)
             return state
         except (ValueError, TypeError, KeyError):
             pass
     state = PetState(last_update=time.time())
+    record_visit(state)
     return state
+
+
+def record_visit(state: PetState) -> None:
+    today = date.today()
+    if state.last_visit_day == today.isoformat():
+        return
+    try:
+        previous = date.fromisoformat(state.last_visit_day)
+        state.visit_streak = state.visit_streak + 1 if (today - previous).days == 1 else 1
+    except ValueError:
+        state.visit_streak = 1
+    state.last_visit_day = today.isoformat()
 
 
 pet = load_state()
@@ -71,6 +89,14 @@ MOOD_MESSAGES = {
     "lonely": "Mica misses you. A little attention would help.",
     "delighted": "Mica is thriving — purr engine fully activated!",
     "content": "Mica is comfortable and curious.",
+}
+
+MEMORY_NOTES = {
+    "sleepy": "Mica remembers the quiet visits best. A rest would make today complete.",
+    "hungry": "The diary says snacks have excellent timing.",
+    "lonely": "Mica has saved a little space on this page for your attention.",
+    "delighted": "Today gets a gold star and a very loud purr.",
+    "content": "Another calm page in Mica’s care diary.",
 }
 
 REACTIONS = {
@@ -113,11 +139,15 @@ def render(message: str | None = None, reaction: str = "") -> None:
     element("#fullness-word").textContent = "fed" if pet.fullness >= 65 else ("peckish" if pet.fullness >= 30 else "hungry")
     element("#happiness-word").textContent = "happy" if pet.happiness >= 65 else ("quiet" if pet.happiness >= 30 else "lonely")
     element("#energy-word").textContent = "awake" if pet.energy >= 65 else ("resting" if pet.energy >= 30 else "sleepy")
+    element("#streak-value").textContent = f"{pet.visit_streak} day{'s' if pet.visit_streak != 1 else ''}"
+    element("#care-value").textContent = str(pet.care_moments)
+    element("#memory-note").textContent = MEMORY_NOTES[mood]
     state = {"sleepy": "state-sleeping", "hungry": "state-curious", "lonely": "state-curious", "delighted": "state-happy", "content": "state-idle"}[mood]
     element("#mica").className = f"mica-sprite {state}"
 
 
 def apply_changes(message: str, activity: str, changes: dict[str, int]) -> None:
+    pet.care_moments += 1
     for stat, amount in changes.items():
         setattr(pet, stat, getattr(pet, stat) + amount)
     pet.clamp()
@@ -127,6 +157,9 @@ def apply_changes(message: str, activity: str, changes: dict[str, int]) -> None:
     activity_state = {"play": "state-happy", "sleep": "state-sleeping", "wave": "state-waving", "eating": "state-walking-one"}.get(activity)
     if activity_state:
         element("#mica").className = f"mica-sprite {activity_state}"
+    if pet.care_moments % 5 == 0:
+        element("#scene").dataset.celebrate = "true"
+        element("#reaction").textContent = "✦ purr milestone ✦"
     setTimeout(_finish_proxy, 1700)
 
 
@@ -166,6 +199,7 @@ def close_tray(event=None) -> None:
 
 def finish_activity() -> None:
     element("#scene").removeAttribute("data-activity")
+    element("#scene").removeAttribute("data-celebrate")
     element("#food-bowl").hidden = True
     render(element("#pet-status").textContent)
 
@@ -239,4 +273,5 @@ _tick_proxy = create_proxy(tick)
 _proxies.append(_tick_proxy)
 setInterval(_tick_proxy, 60_000)
 
+save()
 render(choice(("Mica woke up!", "Mica is ready for company.", "A curious cat appears.")))

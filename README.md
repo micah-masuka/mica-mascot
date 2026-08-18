@@ -24,12 +24,17 @@ Run `python3 scripts/build_icons.py` after replacing `mica-icon.png` to rebuild 
 - Pyodide runs that Python directly in the visitor's browser.
 - `index.html`, `style.css`, and `app.js` provide the interface and load the Python runtime.
 - Progress is saved in the browser, so Mica remembers how you cared for her.
+- A care diary tracks consecutive visit days and the number of care moments shared with Mica.
 
 ## Design process
 
 The feeding interaction was explored through three low-fidelity concepts before implementation: a tap-to-open food tray, drag-to-feed inventory, and a compact quick-feed menu.
 
 ![Three feeding-interface sketches for Mica](design/feeding-interface-sketches.png)
+
+## AI-assisted iteration
+
+Micah designed and developed Mica as a personal portfolio mascot and interactive Python pet. AI was used as a collaborative tool to explore interaction ideas, refine interface details, and help iterate on the implementation. Micah directed the concept, visual decisions, testing, and final experience.
 
 To test locally, run `python3 -m http.server 8080`, then open `http://localhost:8080`. Opening `index.html` directly will not work because browsers block loading the Python file from `file://` pages.
 

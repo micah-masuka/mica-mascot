@@ -91,6 +91,17 @@
           <label>Energy <span id="energy-value">—</span><progress id="energy" max="100" value="0"></progress></label>
         </div>
       </details>
+      <section class="pet-memory" aria-labelledby="memory-heading">
+        <div>
+          <p class="memory-eyebrow">Mica remembers</p>
+          <h2 id="memory-heading">Your care diary</h2>
+        </div>
+        <p id="memory-note" aria-live="polite">Opening Mica’s little diary…</p>
+        <dl>
+          <div><dt>Visit streak</dt><dd id="streak-value">—</dd></div>
+          <div><dt>Care moments</dt><dd id="care-value">—</dd></div>
+        </dl>
+      </section>
       <div class="device-controls" aria-label="Device controls">
         <button type="button" data-device="next" aria-label="Move to next icon"><span>A</span></button>
         <button type="button" data-device="select" aria-label="Select highlighted icon"><span>B</span></button>
@@ -100,6 +111,7 @@
 
     <footer>
       <p>The pet logic, moods, time decay, and saved state are written in <a href="main.py">Python</a> and run in your browser with Pyodide.</p>
+      <p>Designed and developed by Micah, with AI helping explore interactions, refine the code, and iterate the interface.</p>
       <p><a href="https://github.com/micah-masuka/mica-mascot">View the source on GitHub</a> · <a href="https://micah.digitale-tech.com/">Micah's portfolio</a></p>
       <p><a href="design/feeding-interface-sketches.png">View the feeding-interface sketches</a></p>
     </footer>

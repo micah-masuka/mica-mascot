@@ -91,6 +91,15 @@ progress::-webkit-progress-bar { background: #ded4c8; }
 progress::-webkit-progress-value { background: var(--teal); }
 progress::-moz-progress-bar { background: var(--teal); }
 
+.pet-memory { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: .8rem 1rem; align-items: center; padding: .9rem 1rem; border-top: 1px solid var(--line); background: #fffaf0; }
+.pet-memory h2 { margin: .05rem 0 0; font-size: .92rem; }
+.memory-eyebrow { margin: 0; color: var(--purple); font-size: .58rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.pet-memory > p { margin: 0; color: var(--muted); font-size: .74rem; }
+.pet-memory dl { display: flex; gap: .9rem; margin: 0; }
+.pet-memory dl div { min-width: 4.6rem; }
+.pet-memory dt { color: var(--muted); font-size: .58rem; }
+.pet-memory dd { margin: .1rem 0 0; font-size: .76rem; font-weight: 900; }
+
 footer { margin-top: 1.1rem; color: var(--muted); text-align: center; font-size: .8rem; }
 footer p { margin: .35rem 0; }
 
@@ -186,6 +195,17 @@ body {
   height: .25rem;
   background: repeating-linear-gradient(90deg, #53623d 0 .45rem, transparent .45rem .75rem);
   content: '';
+}
+
+.room[data-celebrate="true"]::before {
+  background:
+    radial-gradient(circle at 18% 22%, #fff 0 .2rem, transparent .24rem),
+    radial-gradient(circle at 78% 18%, #523587 0 .18rem, transparent .22rem),
+    radial-gradient(circle at 70% 58%, #fff 0 .16rem, transparent .2rem),
+    radial-gradient(circle at 28% 66%, #523587 0 .16rem, transparent .2rem),
+    linear-gradient(90deg, rgb(62 73 45 / 10%) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(rgb(62 73 45 / 10%) 1px, transparent 1px) 0 0 / 8px 8px;
+  animation: diary-sparkle .55s steps(2, end) 3;
 }
 
 .mica-character { bottom: 2.65rem; width: 11rem; height: 11rem; image-rendering: pixelated; }
@@ -291,10 +311,14 @@ body {
 
 footer { font-size: .72rem; }
 
+@keyframes diary-sparkle { 50% { filter: brightness(1.12); } }
+
 @media (max-width: 32rem) {
   .pet-home { padding: 3.7rem 1.45rem 7rem; }
   .room { min-height: 16rem; }
   .mica-character { width: 9rem; height: 9rem; }
   .food-tray { top: 6.5rem; right: 2.1rem; left: 2.1rem; }
   .device-controls { right: 3.2rem; left: 3.2rem; }
+  .pet-memory { grid-template-columns: 1fr auto; }
+  .pet-memory > p { grid-column: 1 / -1; grid-row: 2; }
 }
