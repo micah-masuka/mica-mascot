@@ -4,19 +4,24 @@ Mica is the grey-cat mascot for [Micah Masuka's UX portfolio](https://micah.digi
 
 **[Play with Mica online →](https://micah-masuka.github.io/mica-mascot/)**
 
-![Mica, a charcoal-grey cartoon cat with purple eyes and a teal accent](assets/mica-full.png)
+![Mica, a charcoal-grey cartoon cat with purple eyes and a teal accent](assets/iterations/original-mascot/mica-full.png)
 
-## Assets
+## Current assets
 
-- `assets/mica-full.png` — full mascot illustration with a transparent background
-- `assets/mica-icon.png` — square head icon with a transparent background
-- `assets/mica-sprites.png` — eight-frame companion animation sheet
 - `assets/mica-pixel-sprites.png` — eight-frame pocket-pet pixel animation sheet
 - `assets/favicon-32.png` — browser favicon
 - `assets/apple-touch-icon.png` — 180px Apple touch icon
 - `assets/favicon-192.png` and `assets/favicon-512.png` — web-app icons
 
-Run `python3 scripts/build_icons.py` after replacing `mica-icon.png` to rebuild every icon size. The script requires [Pillow](https://pillow.readthedocs.io/).
+The live pet uses `mica-pixel-sprites.png`. The favicon files remain at the top level of `assets/` so their public URLs stay stable.
+
+## Design iterations
+
+- `assets/iterations/original-mascot/` — the original smooth mascot illustration and square source icon
+- `assets/iterations/room-pet/` — the animated companion sheet from Mica’s living-room phase
+- `assets/mica-pixel-sprites.png` — the current pocket-pet direction
+
+Run `python3 scripts/build_icons.py` after replacing `assets/iterations/original-mascot/mica-icon.png` to rebuild every icon size. The script requires [Pillow](https://pillow.readthedocs.io/).
 
 ## How the pet works
 

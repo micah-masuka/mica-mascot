@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build web icon sizes from assets/mica-icon.png."""
+"""Build web icon sizes from the original Mica mascot icon."""
 
 from pathlib import Path
 
@@ -7,7 +7,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets" / "mica-icon.png"
+SOURCE = ROOT / "assets" / "iterations" / "original-mascot" / "mica-icon.png"
 OUTPUTS = {
     "favicon-32.png": 32,
     "apple-touch-icon.png": 180,
